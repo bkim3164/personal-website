@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ExperienceItem from '../components/ExperienceItem.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const experience = [
+  {
+    period: '2025.06 — NOW',
+    company: 'AVEVA',
+    role: 'Software Engineer Intern → full-time Jul 2026',
+    location: 'Lake Forest, CA',
+    current: true,
+    bullets: [
+      'Design and build a modular API test engine (C#, NUnit, YAML-driven config) running 500+ automated cases against REST endpoints across multiple environments.',
+      'Built a MySQL-backed telemetry layer for test results — defect traceability, historical analysis, operational visibility.',
+      'Automated daily regression through Azure DevOps CI/CD: 3 environments, under 5 minutes per run.',
+      'Contribute to a cloud-native search indexing platform on Kubernetes; tuned indexing and query paths to cut mean search time by 35%.',
+    ],
+  },
+  {
+    period: '2024.04 — 2025.01',
+    company: 'UCI Materials Science & Engineering',
+    role: 'Machine Learning Research Assistant',
+    location: 'Irvine, CA',
+    bullets: [
+      'Developed and tested a novel U-Net model for grain-boundary image detection — 90% accuracy on a large-scale dataset.',
+      'Annotated 100+ grain-boundary images (CVAT) and translated methods from published models into the group’s new computational model.',
+    ],
+  },
+  {
+    period: '2023.06 — 2023.08',
+    company: 'Pickaxe',
+    role: 'Software Engineer Intern',
+    location: 'Los Angeles, CA',
+    bullets: [
+      'Built a data & user-info export feature with TypeScript, Next.js, and Azure — a reliable self-service workflow for platform users.',
+      'Integrated OpenAI APIs into an AI-assisted chatbot (React, Docker) for context-aware in-platform help.',
+      'Optimized SQL queries to cut page load times by 15%.',
+    ],
+  },
+];
+
+const projects = [
+  {
+    rank: 'A',
+    suit: '♠',
+    title: 'Poker Simulation',
+    description:
+      'Two-player poker engine implementing Counterfactual Regret Minimization from the University of Alberta paper — approximates game-theory-optimal play through iterative self-play, with a Pygame visualizer for custom board runouts.',
+    tech: ['Python', 'CFR', 'Pygame'],
+    href: 'https://github.com/bkim3164',
+  },
+  {
+    rank: 'K',
+    suit: '♦',
+    title: 'Realsy',
+    description:
+      'Tinder-style swipe platform matching real-estate agents with clients. Flask + CockroachDB backend scraping realtor.com listings; reusable Figma component system for the UI.',
+    tech: ['Next.js', 'Flask', 'CockroachDB'],
+    href: 'https://github.com/bkim3164',
+  },
+  {
+    rank: 'Q',
+    suit: '♣',
+    title: 'This Website',
+    description:
+      'The site you’re reading. Static Astro, all-monospace, ships approximately zero JavaScript. The playing cards are a nod to the CFR engine — the ace of spades earned its slot.',
+    tech: ['Astro', 'Tailwind', 'TypeScript'],
+    href: 'https://github.com/bkim3164',
+  },
+  {
+    rank: '?',
+    suit: '♥',
+    title: 'Next Hand',
+    description:
+      'Still in the deck. This slot is reserved for whatever gets built next — the strategy converges one iteration at a time.',
+    tech: ['TBD'],
+  },
+] as const;
+
+const skillGroups = [
+  { label: 'languages', items: ['TypeScript', 'Python', 'C#', 'C++', 'Java', 'SQL', 'R', 'PHP'] },
+  { label: 'frameworks', items: ['React', 'Next.js', 'Flask', 'Spring Boot', 'Express', 'Angular', 'Node.js'] },
+  { label: 'ml', items: ['PyTorch', 'TensorFlow', 'U-Net', 'CFR'] },
+  { label: 'infra', items: ['Docker', 'Kubernetes', 'AWS', 'Azure DevOps', 'MySQL', 'GraphQL', 'CI/CD'] },
+];
+
+const tickerItems = [
+  'TYPESCRIPT', 'PYTHON', 'C#', 'C++', 'KUBERNETES', 'DOCKER', 'REACT',
+  'FLASK', 'PYTORCH', 'MYSQL', 'AWS', 'AZURE DEVOPS', 'GRAPHQL', 'NUNIT',
+];
+---
+
+<BaseLayout
+  title="Brian Kim — Software Engineer"
+  description="Brian Kim is a software engineer at AVEVA (UC Irvine CS '26) building test engines, telemetry, and search infrastructure — plus a game-theory-optimal poker engine on the side."
+>
+  <!-- ============ 01 / HERO ============ -->
+  <section id="top" class="gridlines relative">
+    <div class="mx-auto max-w-5xl px-5 pb-20 pt-24 sm:pb-28 sm:pt-32">
+      <p class="text-sm text-felt">
+        <span class="text-faint">$</span> whoami
+      </p>
+      <h1 class="mt-6 text-5xl font-bold leading-[0.95] tracking-tighter sm:text-7xl md:text-8xl">
+        BRIAN<br />
+        <span class="text-hollow">KIM</span>
+        <span class="text-felt">♠</span>
+      </h1>
+      <p class="mt-8 max-w-xl leading-relaxed text-muted">
+        Software engineer who likes systems that tell you what’s wrong before
+        you have to ask — test engines, telemetry, search infra. Occasionally
+        teaches a computer to play game-theory-optimal poker.
+      </p>
+      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-faint">
+        <li><span class="text-felt-dim">◆</span> SWE @ AVEVA → full-time Jul 2026</li>
+        <li><span class="text-felt-dim">◆</span> UC Irvine CS ’26 · 3.74</li>
+        <li><span class="text-felt-dim">◆</span> Irvine, CA</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ ticker ============ -->
+  <div class="overflow-hidden border-y border-line py-3" aria-hidden="true">
+    <div class="ticker-track text-sm text-faint">
+      {
+        [0, 1].map(() => (
+          <span class="flex shrink-0">
+            {tickerItems.map((item) => (
+              <span class="px-4">
+                {item} <span class="pl-4 text-felt-dim">✦</span>
+              </span>
+            ))}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- ============ 02 / EXPERIENCE ============ -->
+  <section class="mx-auto max-w-5xl px-5 py-20">
+    <SectionHeading number="02" title="Experience" id="experience" />
+    <div class="mt-10">
+      {experience.map((job) => <ExperienceItem {...job} />)}
+    </div>
+  </section>
+
+  <!-- ============ 03 / PROJECTS ============ -->
+  <section class="border-y border-line bg-surface/40">
+    <div class="mx-auto max-w-5xl px-5 py-20">
+      <SectionHeading number="03" title="Projects" id="projects" />
+      <p class="mt-4 text-sm text-faint">// the deck — four hands, dealt face up</p>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2">
+        {projects.map((project) => <ProjectCard {...project} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 / SKILLS ============ -->
+  <section class="mx-auto max-w-5xl px-5 py-20">
+    <SectionHeading number="04" title="Skills" id="skills" />
+    <div class="mt-10 grid gap-8 sm:grid-cols-2">
+      {
+        skillGroups.map((group) => (
+          <div>
+            <p class="text-sm text-faint">
+              <span class="text-felt-dim">--</span>
+              {group.label}
+            </p>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li class="rounded-full border border-line px-3 py-1 text-sm text-muted transition-colors hover:border-felt-dim hover:text-felt">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
