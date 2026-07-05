@@ -13,7 +13,7 @@ const { period, company, role, location, bullets, current = false } = Astro.prop
 
 <article class="grid gap-2 border-l-2 border-line py-6 pl-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
   <div class="text-sm">
-    <p class:list={['tracking-wide', current ? 'text-felt' : 'text-faint']}>
+    <p class:list={['tracking-wide', current ? 'text-accent' : 'text-faint']}>
       [{period}]
     </p>
     <p class="mt-1 text-faint">{location}</p>
@@ -27,7 +27,7 @@ const { period, company, role, location, bullets, current = false } = Astro.prop
       {
         bullets.map((bullet) => (
           <li class="flex gap-3">
-            <span class="text-felt-dim" aria-hidden="true">▸</span>
+            <span class="text-accent-dim" aria-hidden="true">▸</span>
             <span>{bullet}</span>
           </li>
         ))

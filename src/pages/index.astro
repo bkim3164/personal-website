@@ -43,8 +43,8 @@ const experience = [
 
 const projects = [
   {
-    rank: 'A',
-    suit: '♠',
+    piece: '♞',
+    square: 'f3',
     title: 'Poker Simulation',
     description:
       'Two-player poker engine implementing Counterfactual Regret Minimization from the University of Alberta paper — approximates game-theory-optimal play through iterative self-play, with a Pygame visualizer for custom board runouts.',
@@ -52,8 +52,8 @@ const projects = [
     href: 'https://github.com/bkim3164',
   },
   {
-    rank: 'K',
-    suit: '♦',
+    piece: '♜',
+    square: 'd1',
     title: 'Realsy',
     description:
       'Tinder-style swipe platform matching real-estate agents with clients. Flask + CockroachDB backend scraping realtor.com listings; reusable Figma component system for the UI.',
@@ -61,20 +61,20 @@ const projects = [
     href: 'https://github.com/bkim3164',
   },
   {
-    rank: 'Q',
-    suit: '♣',
+    piece: '♝',
+    square: 'c4',
     title: 'This Website',
     description:
-      'The site you’re reading. Static Astro, all-monospace, ships approximately zero JavaScript. The playing cards are a nod to the CFR engine — the ace of spades earned its slot.',
+      'The site you’re reading. Static Astro, all-monospace, ships approximately zero JavaScript. The chess pieces are a nod to the game-tree search running through everything else on this page.',
     tech: ['Astro', 'Tailwind', 'TypeScript'],
     href: 'https://github.com/bkim3164',
   },
   {
-    rank: '?',
-    suit: '♥',
-    title: 'Next Hand',
+    piece: '♟',
+    square: 'e4',
+    title: 'Next Move',
     description:
-      'Still in the deck. This slot is reserved for whatever gets built next — the strategy converges one iteration at a time.',
+      'Still in the opening. This square is reserved for whatever gets built next — and every pawn has promotion potential.',
     tech: ['TBD'],
   },
 ] as const;
@@ -97,15 +97,15 @@ const tickerItems = [
   description="Brian Kim is a software engineer at AVEVA (UC Irvine CS '26) building test engines, telemetry, and search infrastructure — plus a game-theory-optimal poker engine on the side."
 >
   <!-- ============ 01 / HERO ============ -->
-  <section id="top" class="gridlines relative">
+  <section id="top" class="checkerboard relative">
     <div class="mx-auto max-w-5xl px-5 pb-20 pt-24 sm:pb-28 sm:pt-32">
-      <p class="text-sm text-felt">
+      <p class="text-sm text-accent">
         <span class="text-faint">$</span> whoami
       </p>
       <h1 class="mt-6 text-5xl font-bold leading-[0.95] tracking-tighter sm:text-7xl md:text-8xl">
         BRIAN<br />
         <span class="text-hollow">KIM</span>
-        <span class="text-felt">♠</span>
+        <span class="text-accent">♞</span>
       </h1>
       <p class="mt-8 max-w-xl leading-relaxed text-muted">
         Software engineer who likes systems that tell you what’s wrong before
@@ -113,9 +113,9 @@ const tickerItems = [
         teaches a computer to play game-theory-optimal poker.
       </p>
       <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-faint">
-        <li><span class="text-felt-dim">◆</span> SWE @ AVEVA → full-time Jul 2026</li>
-        <li><span class="text-felt-dim">◆</span> UC Irvine CS ’26 · 3.74</li>
-        <li><span class="text-felt-dim">◆</span> Irvine, CA</li>
+        <li><span class="text-accent-dim">◆</span> SWE @ AVEVA → full-time Jul 2026</li>
+        <li><span class="text-accent-dim">◆</span> UC Irvine CS ’26 · 3.74</li>
+        <li><span class="text-accent-dim">◆</span> Irvine, CA</li>
       </ul>
     </div>
   </section>
@@ -128,7 +128,7 @@ const tickerItems = [
           <span class="flex shrink-0">
             {tickerItems.map((item) => (
               <span class="px-4">
-                {item} <span class="pl-4 text-felt-dim">✦</span>
+                {item} <span class="pl-4 text-accent-dim">♟</span>
               </span>
             ))}
           </span>
@@ -149,7 +149,7 @@ const tickerItems = [
   <section class="border-y border-line bg-surface/40">
     <div class="mx-auto max-w-5xl px-5 py-20">
       <SectionHeading number="03" title="Projects" id="projects" />
-      <p class="mt-4 text-sm text-faint">// the deck — four hands, dealt face up</p>
+      <p class="mt-4 text-sm text-faint">// the board — four pieces developed so far</p>
       <div class="mt-10 grid gap-6 sm:grid-cols-2">
         {projects.map((project) => <ProjectCard {...project} />)}
       </div>
@@ -164,12 +164,12 @@ const tickerItems = [
         skillGroups.map((group) => (
           <div>
             <p class="text-sm text-faint">
-              <span class="text-felt-dim">--</span>
+              <span class="text-accent-dim">--</span>
               {group.label}
             </p>
             <ul class="mt-3 flex flex-wrap gap-2">
               {group.items.map((item) => (
-                <li class="rounded-full border border-line px-3 py-1 text-sm text-muted transition-colors hover:border-felt-dim hover:text-felt">
+                <li class="rounded-full border border-line px-3 py-1 text-sm text-muted transition-colors hover:border-accent-dim hover:text-accent">
                   {item}
                 </li>
               ))}

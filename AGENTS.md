@@ -60,7 +60,7 @@ personal-website/
 │   │   ├── Footer.astro         # contact section + footer
 │   │   ├── SectionHeading.astro # numbered section headers (02 / EXPERIENCE)
 │   │   ├── ExperienceItem.astro # one job entry
-│   │   └── ProjectCard.astro    # playing-card-styled project tile
+│   │   └── ProjectCard.astro    # chess-piece-styled project tile
 │   ├── layouts/
 │   │   └── BaseLayout.astro     # html shell: meta, nav, footer
 │   ├── pages/           # file-based routing — each file = a route
@@ -74,10 +74,11 @@ personal-website/
 └── CLAUDE.md            # Claude Code pointer to this file
 ```
 
-**Design language.** The site is deliberately all-monospace on a dark "green felt"
-theme (casino-table green + phosphor-mint accent), with playing-card motifs as the
-only decoration — a nod to the CFR poker project. Design tokens (`--color-felt`,
-`--color-line`, etc.) live in `src/styles/global.css`; use those, not raw hex.
+**Design language.** The site is deliberately all-monospace on a dark "tournament
+board" theme (board-green + phosphor-mint accent), with chess-piece motifs as the
+only decoration — each project tile is a piece on a square (♞ f3, ♜ d1, ...).
+Design tokens (`--color-accent`, `--color-line`, etc.) live in
+`src/styles/global.css`; use those, not raw hex.
 
 **Planned, not yet built:** a blog via Astro Content Collections
 (`src/content/blog/` + `src/content/config.ts`) and an `/about` page. When adding

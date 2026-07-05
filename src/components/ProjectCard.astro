@@ -1,40 +1,33 @@
 ---
 interface Props {
-  rank: string;
-  suit: '♠' | '♥' | '♦' | '♣';
+  piece: '♚' | '♛' | '♜' | '♝' | '♞' | '♟';
+  square: string; // algebraic notation, e.g. "f3"
   title: string;
   description: string;
   tech: string[];
   href?: string;
 }
 
-const { rank, suit, title, description, tech, href } = Astro.props;
-const red = suit === '♥' || suit === '♦';
+const { piece, square, title, description, tech, href } = Astro.props;
 ---
 
-<article class="playing-card relative flex flex-col border border-line bg-surface p-6">
-  {/* corner indices, like a real card */}
-  <div
-    class:list={['absolute left-3 top-2 text-sm leading-tight', red ? 'text-suit-red' : 'text-felt']}
-    aria-hidden="true"
-  >
-    {rank}<br />{suit}
+<article class="piece-card relative flex flex-col border border-line bg-surface p-6">
+  {/* corner coordinates, like squares on a board */}
+  <div class="absolute left-3 top-2 text-sm leading-tight text-accent" aria-hidden="true">
+    {piece}<br /><span class="text-faint">{square}</span>
   </div>
   <div
-    class:list={[
-      'absolute bottom-2 right-3 rotate-180 text-sm leading-tight',
-      red ? 'text-suit-red' : 'text-felt',
-    ]}
+    class="absolute bottom-2 right-3 rotate-180 text-sm leading-tight text-accent"
     aria-hidden="true"
   >
-    {rank}<br />{suit}
+    {piece}<br /><span class="text-faint">{square}</span>
   </div>
 
   <div class="px-4 py-3">
     <h3 class="font-bold">
       {
         href ? (
-          <a href={href} rel="noopener" class="hover:text-felt">
+          <a href={href} rel="noopener" class="hover:text-accent">
             {title} <span class="text-faint">↗</span>
           </a>
         ) : (
