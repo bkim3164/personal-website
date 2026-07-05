@@ -1,0 +1,17 @@
+---
+interface Props {
+  number: string;
+  title: string;
+  id: string;
+}
+
+const { number, title, id } = Astro.props;
+---
+
+<div class="flex items-baseline gap-4" id={id}>
+  <span class="text-sm text-faint">{number} /</span>
+  <h2 class="text-2xl font-bold uppercase tracking-tight sm:text-3xl">
+    {title}
+  </h2>
+  <span class="h-px flex-1 translate-y-[-0.3em] bg-line" aria-hidden="true"></span>
+</div>

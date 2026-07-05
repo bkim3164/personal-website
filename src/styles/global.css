@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — the whole site reads off these.
+ * Theme: "green felt" — dark casino-table green, phosphor-mint accent,
+ * everything monospace. Card suits provide the only decoration.
+ */
+@theme {
+  --color-bg: #0a0f0b;
+  --color-surface: #0e1510;
+  --color-raised: #131c15;
+  --color-line: #1f2d23;
+  --color-ink: #e7efe9;
+  --color-muted: #8da295;
+  --color-faint: #5c6f63;
+  --color-felt: #41e08b;
+  --color-felt-dim: #2a9c60;
+  --color-suit-red: #e06060;
+
+  --font-mono: "Cascadia Code", ui-monospace, "JetBrains Mono", "Fira Code",
+    Menlo, Consolas, "Liberation Mono", monospace;
+  --font-sans: var(--font-mono); /* the site is deliberately all-mono */
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-felt);
+  color: var(--color-bg);
+}
+
+/* ---- film-grain overlay (pure CSS/SVG, no JS) ---- */
+.noise::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- faint table-grid backdrop ---- */
+.gridlines {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+/* ---- skills ticker (CSS marquee) ---- */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 40s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---- playing-card hover ---- */
+.playing-card {
+  transition: transform 200ms ease, border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+.playing-card:hover {
+  transform: translateY(-6px) rotate(-1.2deg);
+  border-color: var(--color-felt-dim);
+  box-shadow: 0 12px 40px -12px rgba(65, 224, 139, 0.25);
+}
+.playing-card:nth-child(even):hover {
+  transform: translateY(-6px) rotate(1.2deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .playing-card, .playing-card:hover { transform: none; }
+}
+
+/* ---- hollow display type for the hero ---- */
+.text-hollow {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-felt);
+}

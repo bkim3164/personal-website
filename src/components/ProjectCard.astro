@@ -1,0 +1,54 @@
+---
+interface Props {
+  rank: string;
+  suit: '♠' | '♥' | '♦' | '♣';
+  title: string;
+  description: string;
+  tech: string[];
+  href?: string;
+}
+
+const { rank, suit, title, description, tech, href } = Astro.props;
+const red = suit === '♥' || suit === '♦';
+---
+
+<article class="playing-card relative flex flex-col border border-line bg-surface p-6">
+  {/* corner indices, like a real card */}
+  <div
+    class:list={['absolute left-3 top-2 text-sm leading-tight', red ? 'text-suit-red' : 'text-felt']}
+    aria-hidden="true"
+  >
+    {rank}<br />{suit}
+  </div>
+  <div
+    class:list={[
+      'absolute bottom-2 right-3 rotate-180 text-sm leading-tight',
+      red ? 'text-suit-red' : 'text-felt',
+    ]}
+    aria-hidden="true"
+  >
+    {rank}<br />{suit}
+  </div>
+
+  <div class="px-4 py-3">
+    <h3 class="font-bold">
+      {
+        href ? (
+          <a href={href} rel="noopener" class="hover:text-felt">
+            {title} <span class="text-faint">↗</span>
+          </a>
+        ) : (
+          title
+        )
+      }
+    </h3>
+    <p class="mt-3 min-h-20 text-sm leading-relaxed text-muted">{description}</p>
+    <ul class="mt-4 flex flex-wrap gap-2 text-xs">
+      {
+        tech.map((t) => (
+          <li class="border border-line px-2 py-0.5 text-faint">{t}</li>
+        ))
+      }
+    </ul>
+  </div>
+</article>
