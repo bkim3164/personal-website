@@ -53,27 +53,35 @@ one failure mode that reaches the live site.
 
 ```
 personal-website/
-├── public/              # static assets served as-is (favicon, images, robots.txt)
+├── public/              # static assets served as-is (favicon.svg, resume.pdf)
 ├── src/
-│   ├── components/      # reusable .astro components (Nav, Footer, Card, ...)
-│   ├── layouts/         # page shells (BaseLayout, BlogLayout)
+│   ├── components/      # reusable .astro components
+│   │   ├── Nav.astro            # sticky top nav
+│   │   ├── Footer.astro         # contact section + footer
+│   │   ├── SectionHeading.astro # numbered section headers (02 / EXPERIENCE)
+│   │   ├── ExperienceItem.astro # one job entry
+│   │   └── ProjectCard.astro    # playing-card-styled project tile
+│   ├── layouts/
+│   │   └── BaseLayout.astro     # html shell: meta, nav, footer
 │   ├── pages/           # file-based routing — each file = a route
-│   │   ├── index.astro          # /
-│   │   ├── about.astro          # /about
-│   │   └── blog/
-│   │       ├── index.astro      # /blog  (post list)
-│   │       └── [slug].astro     # /blog/:slug  (single post)
-│   ├── content/         # Markdown/MDX content collections
-│   │   ├── config.ts    # collection schemas (frontmatter validation)
-│   │   └── blog/         # one .md/.mdx file per post
+│   │   └── index.astro          # /  (one-page portfolio)
 │   └── styles/
-│       └── global.css   # Tailwind entry + design tokens (colors, spacing)
+│       └── global.css   # Tailwind entry + design tokens (green-felt theme)
 ├── astro.config.mjs
 ├── tsconfig.json
 ├── package.json
 ├── AGENTS.md            # this file
 └── CLAUDE.md            # Claude Code pointer to this file
 ```
+
+**Design language.** The site is deliberately all-monospace on a dark "green felt"
+theme (casino-table green + phosphor-mint accent), with playing-card motifs as the
+only decoration — a nod to the CFR poker project. Design tokens (`--color-felt`,
+`--color-line`, etc.) live in `src/styles/global.css`; use those, not raw hex.
+
+**Planned, not yet built:** a blog via Astro Content Collections
+(`src/content/blog/` + `src/content/config.ts`) and an `/about` page. When adding
+the blog, update this tree.
 
 ## Conventions
 
