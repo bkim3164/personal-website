@@ -49,8 +49,17 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ---- faint checkerboard backdrop, fading out like an endgame ---- */
+/* ---- faint checkerboard backdrop, fading out like an endgame ----
+ * Painted on a ::before layer so the fade mask only dims the board,
+ * never the text sitting on top of it. */
 .checkerboard {
+  position: relative;
+}
+.checkerboard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background-image: conic-gradient(
     var(--color-raised) 0 25%,
     transparent 0 50%,
